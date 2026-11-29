@@ -7,8 +7,10 @@ const updateProductPrice = document.querySelector("#update-price");
 
 // Function to fetch all products from the server
 async function fetchProducts() {
-  const response = await fetch("http://3.17.14.170:3000");
+  const response = await fetch("http://3.17.14.170:3000/products");
   const products = await response.json();
+
+  if (!productList) return;
 
   // Clear product list
   productList.innerHTML = "";
@@ -60,7 +62,7 @@ async function addProduct(name, price) {
     },
     body: JSON.stringify({ name, price }),
   });
-  return response.json();
+  return response.text();
 }
 
 // Function to delete a new product
@@ -70,9 +72,8 @@ async function deleteProduct(id) {
     headers: {
       "Content-Type": "application/json",
     },
-    //body: JSON.stringify({id})
   });
-  return response.json();
+  return response.text();
 }
 
 // Fetch all products on page load
